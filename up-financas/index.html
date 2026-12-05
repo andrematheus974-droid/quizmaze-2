@@ -310,8 +310,8 @@ h2{font-size:24px!important}
   <div class="pa-promessa"><div><i>📊</i>Painel do mês</div><div><i>🧾</i>Gasto em 2 toques</div><div><i>🎯</i>Meta de guardar</div><div><i>📚</i>7 aulas curtas</div></div>
 
   <h2>Veja funcionando <span class="hl">agora</span> 👇</h2>
-  <p class="muted">Não é foto: é o app funcionando. <b>Toque no celular</b> e teste você mesma.</p>
-  <div class="clq"><span>👆 CLIQUE AQUI E TESTE</span><svg viewBox="0 0 34 40"><path d="M11 0h12v22h10L17 40 1 22h10z" fill="#22A55A" stroke="#178A47" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  <p class="muted">Não é foto: é o app funcionando. <b>Toque nas abas</b> e role a tela pra ver tudo.</p>
+  <div class="clq"><span>👆 TOQUE NAS ABAS E VEJA</span><svg viewBox="0 0 34 40"><path d="M11 0h12v22h10L17 40 1 22h10z" fill="#22A55A" stroke="#178A47" stroke-width="2" stroke-linejoin="round"/></svg></div>
   <div class="celw" id="celw">
   <svg class="sta sl" id="sl" viewBox="0 0 48 40"><path d="M1 13h25V2l21 18-21 18V27H1z" fill="#22A55A" stroke="#178A47" stroke-width="2" stroke-linejoin="round"/></svg>
   <svg class="sta sr" id="sr" viewBox="0 0 48 40"><path d="M1 13h25V2l21 18-21 18V27H1z" fill="#22A55A" stroke="#178A47" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -328,7 +328,7 @@ h2{font-size:24px!important}
   </div>
   </div>
   
-  <p class="dica">👆 Mexa à vontade: lance um gasto, guarde dinheiro na meta e abra as aulas</p>
+  <p class="dica">👆 Troque entre Painel, Gastos e Meta e role a tela</p>
   <a class="btn-sim" href="#oferta" id="sim-topo" style="animation:none;font-size:16px;padding:14px">QUERO O MEU DINHEIRO SOBRANDO ⬇</a>
 
   <h2>Como o dinheiro <span class="hl">passa a sobrar</span></h2>
@@ -389,95 +389,53 @@ const CONFIG = {
 const track=(t,n,p)=>{try{if(typeof fbq==='function'){t==='std'?fbq('track',n,p||{}):fbq('trackCustom',n,Object.assign({pagina:CONFIG.pagina},p||{}));}}catch(e){}};
 track('c', CONFIG.pagina+'_view');
 
-/* ---------- demonstração: o Finanças funcionando dentro do celular ---------- */
+/* ---------- demonstração: o Finanças dentro do celular (só olhar: rolar e trocar de aba) ---------- */
 const R=v=>'R$'+v.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
 const ENT=[['💼 Salário',2200],['🎂 Extra: bolos de pote',450]];
 const CATS={'🏠 Aluguel':900,'🛒 Mercado':620,'💡 Luz e água':210,'🍔 Lanche e iFood':186,'🎒 Escola':150,'💊 Farmácia':95,'🚌 Transporte':74,'📦 Outros':120};
-const RAPIDO=[['🛒 Mercado',45],['🍔 Lanche e iFood',28],['💊 Farmácia',32],['🚌 Transporte',18]];
-const MODS=[
- ['Pra onde vai o seu dinheiro','O mapa do seu mês em 10 minutos','Anote tudo por 7 dias. Só isso já mostra o vazamento.'],
- ['Os 5 vazamentos que comem o salário','Lanche, taxa, assinatura esquecida...','Assinatura que você não usa? Cancela hoje.'],
- ['Mercado mais barato, mesma comida','Lista, marca própria e dia certo','Vá com lista e de barriga cheia: gasta menos.'],
- ['Contas da casa mais leves','Luz, água e gás sem sofrimento','Banho de 5 minutos e roupa acumulada pra máquina cheia.'],
- ['Dívidas: por qual começar','Sair do vermelho sem desespero','Comece pela de juros mais altos: cartão e cheque especial.'],
- ['Renda extra com o que você já sabe','Bolo, unha, costura, revenda','Venda primeiro pra quem já te conhece.'],
- ['Caixinha da família','Guardar mesmo ganhando pouco','Guarde no dia que o dinheiro entra, não no que sobra.']];
-const ST={fase:'vazio',tab:'pai',extra:[],meta:200,guardado:140,mod:{},ab:-1,novo:-1};
+const LANC=[['🛒 Mercado',138,'hoje'],['🚌 Transporte',18,'hoje'],['🍔 Lanche e iFood',42,'ontem'],['💊 Farmácia',27,'ontem'],['🛒 Mercado',96,'seg'],['💡 Conta de luz',132,'seg'],['🎒 Material da escola',58,'dom']];
+const ST={tab:'pai',meta:200,guardado:200};
 const ap=document.getElementById('ap'), tb=document.getElementById('tb');
-const entrou=()=>ENT.reduce((a,e)=>a+e[1],0);
-const porCat=()=>{const c=Object.assign({},CATS); ST.extra.forEach(x=>c[x[0]]=(c[x[0]]||0)+x[1]); return c;};
-const gastou=()=>Object.values(porCat()).reduce((a,b)=>a+b,0);
-const sobra=()=>entrou()-gastou();
-const bateu=()=>ST.guardado>=ST.meta;
-function toast(t){const e=document.getElementById('tst');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800);}
-function tabs(){const T=[['pai','📊','Painel'],['gas','🧾','Gastos'],['met','🎯','Meta'],['aul','📚','Aulas']];
+const entrou=ENT.reduce((a,e)=>a+e[1],0), gastou=Object.values(CATS).reduce((a,b)=>a+b,0), economia=entrou-gastou;
+function tabs(){const T=[['pai','📊','Painel'],['gas','🧾','Gastos'],['met','🎯','Meta']];
  tb.innerHTML=T.map(t=>`<button data-tab="${t[0]}" class="${ST.tab===t[0]?'on':''}"><i>${t[1]}</i>${t[2]}</button>`).join('');}
 function cab(sub){return `<div class="hi"><span class="lg">💰</span><span><b>Finanças da Mãe</b><small>${sub}</small></span></div>`;}
-function ring(){const p=Math.min(100,Math.round(ST.guardado/ST.meta*100)),c=bateu()?'#16A34A':'#F2785C';
- return `<div class="ring" style="background:conic-gradient(${c} ${p*3.6}deg,#F4E9E3 0)"><i>${p}%</i></div>`;}
-function metaBox(){return `<div class="meta">${ring()}<span><b>Meta de dezembro: guardar ${R(ST.meta)}</b><small>Guardado: <b style="display:inline">${R(ST.guardado)}</b></small><small>${bateu()?'<span class="ok">✓ Meta batida!</span>':'Faltam '+R(ST.meta-ST.guardado)}</small></span></div>
- <button class="gd ${bateu()?'feito':''}" data-a="guardar">${bateu()?'🎉 Meta do mês batida':'🐷 Guardar +R$20 agora'}</button>`;}
+function metaBox(){return `<div class="meta"><div class="ring" style="background:conic-gradient(#16A34A 360deg,#F4E9E3 0)"><i>100%</i></div><span><b>Meta de dezembro: guardar ${R(ST.meta)}</b><small>Guardado: <b style="display:inline">${R(ST.guardado)}</b></small><small><span class="ok">✓ Meta batida!</span></small></span></div>`;}
 function tela(){
  tabs();
- if(ST.fase==='vazio'){ap.innerHTML=`<div class="vz"><div class="big">💰</div><b>Seu mês ainda está no escuro</b><p>Toque no botão e o app organiza o seu mês: o que entrou, o que saiu, onde está vazando e quanto dá pra guardar.</p><button class="mt" data-a="montar">▶ ORGANIZAR MEU MÊS</button></div>`;return;}
- if(ST.fase==='montando') return;
- const c=porCat(), mx=Math.max(...Object.values(c));
- const top=Object.entries(c).filter(e=>!/Aluguel|Mercado|Luz|Escola/.test(e[0])).sort((a,b)=>b[1]-a[1])[0];
+ const mx=Math.max(...Object.values(CATS));
  if(ST.tab==='pai'){
-  ap.innerHTML=cab('Dezembro · organizado ✓')+`<div class="sal"><small>SOBRA DO MÊS</small><b>${R(sobra())}</b><span>Ainda dá pra gastar sem apertar</span></div>
-  <div class="tri"><div class="e">Entrou<b>${R(entrou())}</b></div><div class="g">Saiu<b>${R(gastou())}</b></div><div class="s">Guardado<b>${R(ST.guardado)}</b></div></div>
+  ap.innerHTML=cab('Dezembro · organizado ✓')+`<div class="sal"><small>ECONOMIA DO MÊS</small><b>${R(economia)}</b><span>Entrou ${R(entrou)} · saiu ${R(gastou)}</span></div>
+  <div class="tri"><div class="e">Entrou<b>${R(entrou)}</b></div><div class="g">Saiu<b>${R(gastou)}</b></div><div class="s">Guardado<b>${R(ST.guardado)}</b></div></div>
   ${metaBox()}
-  <div class="st">📊 PRA ONDE FOI</div>${Object.entries(c).sort((a,b)=>b[1]-a[1]).map(e=>`<div class="cat"><span>${e[0]}</span><div><i style="width:${Math.round(e[1]/mx*100)}%"></i></div><em>${R(e[1])}</em></div>`).join('')}
-  <div class="alr">🚨 <b>Vazamento:</b> ${top[0].replace(/^\S+ /,'')} já levou ${R(top[1])}. Cortando metade, sobram <b>+${R(Math.round(top[1]/2))}</b> no mês.</div>`;}
+  <div class="st">📊 PRA ONDE FOI O DINHEIRO</div>${Object.entries(CATS).sort((a,b)=>b[1]-a[1]).map(e=>`<div class="cat"><span>${e[0]}</span><div><i style="width:${Math.round(e[1]/mx*100)}%"></i></div><em>${R(e[1])}</em></div>`).join('')}
+  <div class="alr">🚨 <b>Vazamento:</b> lanche e iFood já levaram ${R(186)}. Cortando metade, sobram <b>+${R(93)}</b> no mês.</div>`;}
  if(ST.tab==='gas'){
-  const lst=[...ST.extra.map((x,i)=>[x[0],x[1],'agora',i]).reverse(),['🛒 Mercado',138,'ontem'],['🍔 Lanche e iFood',42,'ontem'],['💊 Farmácia',27,'seg']];
-  ap.innerHTML=cab('Anote em 2 toques')+`<div class="st">➕ TOQUE PRA ANOTAR</div><div class="chips">${RAPIDO.map((r,i)=>`<button data-a="add" data-i="${i}">${r[0]}<small>− ${R(r[1])}</small></button>`).join('')}</div>
-  <div class="sal" style="padding:8px 12px"><small>SOBRA DO MÊS</small><b style="font-size:20px">${R(sobra())}</b></div>
-  <div class="st">🧾 ÚLTIMOS LANÇAMENTOS</div>${lst.map((x,k)=>`<div class="lg2 ${x[3]===ST.novo&&k===0?'novo':''}"><span>${x[0]}<small>${x[2]}</small></span><em>− ${R(x[1])}</em></div>`).join('')}
-  ${ENT.map(e=>`<div class="lg2 in"><span>${e[0]}<small>dia 5</small></span><em>+ ${R(e[1])}</em></div>`).join('')}`;}
+  ap.innerHTML=cab('Lançamentos de dezembro')+`<div class="sal" style="padding:8px 12px"><small>ECONOMIA DO MÊS</small><b style="font-size:20px">${R(economia)}</b></div>
+  <div class="st">🧾 ÚLTIMOS GASTOS</div>${LANC.map(x=>`<div class="lg2"><span>${x[0]}<small>${x[2]}</small></span><em>− ${R(x[1])}</em></div>`).join('')}
+  <div class="st">💚 ENTRADAS</div>${ENT.map(e=>`<div class="lg2 in"><span>${e[0]}<small>dia 5</small></span><em>+ ${R(e[1])}</em></div>`).join('')}`;}
  if(ST.tab==='met'){
-  ap.innerHTML=cab('Meta do mês')+`<div class="bm ${bateu()?'sim':'nao'}">${bateu()?'✓ BATEU A META DE DEZEMBRO':'⏳ AINDA NÃO BATEU: FALTAM '+R(ST.meta-ST.guardado)}</div>${metaBox()}
-  <div class="st">📈 ÚLTIMOS MESES</div><div class="hist">${[['Set',60,0],['Out',110,0],['Nov',200,1],['Dez',ST.guardado,bateu()?1:0]].map(m=>`<div><i style="height:${Math.min(56,Math.round(m[1]/200*56))}px;background:${m[2]?'#16A34A':'#F7C4B4'}"></i>${m[0]}<br>${R(m[1])}</div>`).join('')}</div>
+  ap.innerHTML=cab('Meta do mês')+`<div class="bm sim">✓ VOCÊ BATEU A META DE DEZEMBRO</div>${metaBox()}
+  <div class="st">📈 ÚLTIMOS MESES</div><div class="hist">${[['Set',60,0],['Out',110,0],['Nov',200,1],['Dez',200,1]].map(m=>`<div><i style="height:${Math.round(m[1]/200*56)}px;background:${m[2]?'#16A34A':'#F7C4B4'}"></i>${m[0]}<br>${R(m[1])}</div>`).join('')}</div>
   <div class="alr" style="background:#F2FBF5;border-color:#9fdcb3;color:#0f7a37">💚 Verde = bateu a meta. Você vê mês a mês o seu dinheiro crescendo.</div>`;}
- if(ST.tab==='aul'){const n=Object.keys(ST.mod).length;
-  ap.innerHTML=cab(`7 módulos · ${n} de 7 vistos`)+MODS.map((m,i)=>`<button class="md ${ST.mod[i]?'ok':''} ${ST.ab===i?'ab':''}" data-a="mod" data-i="${i}"><em>${ST.mod[i]?'✓':i+1}</em><span><b>${m[0]}</b><small>${m[1]}</small><span class="dc">💡 ${m[2]}</span></span></button>`).join('');}
+ ap.scrollTop=0;
 }
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function montar(){
- if(ST.fase!=='vazio') return; ST.fase='montando'; track('c',CONFIG.pagina+'_demo');
- const P=['Somando o que entrou','Separando os gastos por categoria','Procurando vazamentos','Calculando quanto dá pra guardar','Criando a sua meta do mês'];
- ap.innerHTML=`<div class="ld"><div class="sp"></div>${P.map(x=>`<p>${x}…</p>`).join('')}</div>`;
- for(const p of ap.querySelectorAll('.ld p')){await sleep(380);p.classList.add('ok');p.textContent='✓ '+p.textContent.replace('…','');}
- await sleep(350); ST.fase='pronto'; tela(); toast('✓ Mês organizado! Olha o vazamento 👇');
-}
-document.getElementById('cel').addEventListener('click',e=>{
- const t=e.target.closest('[data-tab]'); if(t&&ST.fase==='pronto'){ST.tab=t.dataset.tab;tela();track('c',CONFIG.pagina+'_aba',{aba:ST.tab});return;}
- const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
- if(a==='montar') montar();
- if(a==='guardar'){ if(bateu()) return; ST.guardado+=20; tela(); toast(bateu()?'🎉 Meta batida! Dinheiro guardado de verdade':'🐷 +R$20 na caixinha');}
- if(a==='add'){const r=RAPIDO[+b.dataset.i]; ST.extra.push([r[0],r[1]]); ST.novo=ST.extra.length-1; tela(); toast(`Anotado! Ainda sobram ${R(sobra())} no mês`);}
- if(a==='mod'){const i=+b.dataset.i; ST.mod[i]=1; ST.ab=ST.ab===i?-1:i; tela();}
-});
-
-/* setas verdes apontam sempre pro que ela deve tocar */
+/* só as abas respondem ao toque */
 let toques=0;
+tb.addEventListener('click',e=>{const t=e.target.closest('[data-tab]'); if(!t) return; ST.tab=t.dataset.tab; toques++; tela(); track('c',CONFIG.pagina+'_aba',{aba:ST.tab});});
+
+/* setas verdes apontam pras abas até ela tocar algumas vezes */
 function setas(){
  const w=document.getElementById('celw'), sl=document.getElementById('sl'), sr=document.getElementById('sr'), m=document.getElementById('mao');
  if(!w) return;
- let alvo= ST.fase==='vazio'? ap.querySelector('[data-a=montar]') : ST.fase==='pronto'? (ap.querySelector('[data-a=guardar]:not(.feito)')||ap.querySelector('[data-a=add]')||tb) : null;
- if(!alvo||toques>=4){sl.classList.add('fora');sr.classList.add('fora');m.style.opacity=0;return;}
- sl.classList.remove('fora');sr.classList.remove('fora');
- const wr=w.getBoundingClientRect(), r=alvo.getBoundingClientRect(), y=r.top-wr.top+r.height/2-19;
+ if(toques>=3){sl.classList.add('fora');sr.classList.add('fora');m.style.opacity=0;return;}
+ const bs=[...tb.querySelectorAll('button')], prox=bs[(bs.findIndex(x=>x.classList.contains('on'))+1)%bs.length], wr=w.getBoundingClientRect(), r=tb.getBoundingClientRect(), y=r.top-wr.top+r.height/2-24;
  sl.style.top=sr.style.top=y+'px';
- m.style.opacity=ST.fase==='vazio'?1:0; m.style.left=(r.left-wr.left+r.width*0.62)+'px'; m.style.top=(r.top-wr.top+r.height*0.35)+'px';
+ const pr=prox.getBoundingClientRect(); m.style.opacity=1; m.style.left=(pr.left-wr.left+pr.width*0.5)+'px'; m.style.top=(pr.top-wr.top+22)+'px';
 }
 const _tela=tela; tela=function(){_tela(); requestAnimationFrame(setas);};
-document.getElementById('cel').addEventListener('click',()=>{ if(ST.fase==='pronto'){toques++;} setTimeout(setas,60); });
 window.addEventListener('resize',setas);
 tela();
-/* monta sozinho quando o celular aparece na tela (se ela não tocar) */
-(function(){ const c=document.getElementById('cel'); if(!('IntersectionObserver' in window)) return;
-  const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(montar,6000); } },{threshold:.55}); io.observe(c); })();
 
 /* ---------- valor ---------- */
 const VALORES=[["📊 Painel do mês","R$37,00"],["🧾 Gasto anotado em 2 toques","R$19,00"],["🚨 Alerta de vazamento","R$19,00"],["🎯 Meta do mês: bateu ou não","R$19,00"],["📚 7 módulos pra organizar e economizar","R$43,00"],["🐷 Bônus 1: Desafio da Caixinha 30 dias","R$37,00"],["📅 Bônus 2: Calendário de contas","R$27,00"],["🧒 Bônus 3: Mesada inteligente dos filhos","R$29,00"],["Valor total","R$230,00","tot"]];
