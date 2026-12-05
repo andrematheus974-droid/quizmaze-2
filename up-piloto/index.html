@@ -178,6 +178,62 @@ cakto-upsell-reject::part(button){font-family:'Inter',system-ui,sans-serif;font-
 .depo{background:#fff;border:1.5px solid #F1E1D9;border-radius:16px;padding:12px 14px;text-align:left;margin-top:12px;font-size:14.5px}
 .depo b{color:var(--vinho)}
 </style>
+<style>
+h1.h1big{font-size:34px;line-height:1.08;margin:8px 0 4px;letter-spacing:-.02em}
+.h1sub{font-size:21px;font-weight:900;color:var(--vinho);margin:0 0 8px}
+h2{font-size:24px!important}
+.dentro{text-align:left;margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.dentro p{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #F1E1D9;border-radius:14px;padding:11px 12px;font-size:20px;margin:0}
+.dentro span{font-size:14px;color:var(--txt);line-height:1.35}
+.dentro b{display:block;font-size:15.5px;color:var(--ink)}
+/* iPhone */
+.iph{position:relative;width:300px;height:620px;margin:16px auto 0;border-radius:52px;padding:11px;background:linear-gradient(145deg,#3a3a3d,#111 40%,#2b2b2e 70%,#0d0d0f);box-shadow:0 0 0 2px #6b6b70 inset,0 0 0 1px #1a1a1a,0 22px 45px rgba(58,25,48,.28)}
+.iph .bt{position:absolute;width:4px;background:#2a2a2d;border-radius:3px}
+.iph .b1{left:-4px;top:110px;height:26px}.iph .b2{left:-4px;top:150px;height:48px}.iph .b3{left:-4px;top:206px;height:48px}.iph .b4{right:-4px;top:170px;height:74px}
+.iph .scr{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:#FFF8F4;text-align:left;display:flex;flex-direction:column}
+.iph .sb{display:flex;align-items:center;justify-content:space-between;padding:12px 22px 4px 26px;height:44px;font-size:14px;color:#111;flex:0 0 auto;position:relative}
+.iph .sb b{font-weight:700;color:#111}
+.iph .di{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:88px;height:26px;background:#000;border-radius:20px}
+.iph .ics{display:flex;gap:5px;align-items:center}.iph .ics svg{height:11px;fill:#111}
+.iph .bat{width:23px;height:11px;border:1.5px solid #111;border-radius:3.5px;padding:1px;position:relative}
+.iph .bat:after{content:'';position:absolute;right:-4px;top:3px;width:2px;height:4px;background:#111;border-radius:0 1px 1px 0}
+.iph .bat i{display:block;height:100%;width:78%;background:#111;border-radius:1.5px}
+.iph .ap{flex:1;overflow-y:auto;padding:4px 12px 10px;scrollbar-width:none}.iph .ap::-webkit-scrollbar{display:none}
+.iph .tb{flex:0 0 auto;display:flex;border-top:1px solid #F1E1D9;background:#fff;padding:6px 4px 18px}
+.iph .tb button{flex:1;border:0;background:none;font-family:inherit;font-size:10px;font-weight:700;color:#9a8f8a;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer}
+.iph .tb button i{font-style:normal;font-size:18px;filter:grayscale(1);opacity:.6}
+.iph .tb button.on{color:var(--cd)}.iph .tb button.on i{filter:none;opacity:1}
+.iph .hb{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:9px;background:#111}
+.iph .tst{position:absolute;left:12px;right:12px;bottom:78px;background:var(--vinho);color:#fff;font-size:12.5px;font-weight:700;border-radius:12px;padding:9px 12px;text-align:center;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}
+.iph .tst.on{opacity:1;transform:none}
+.ap .hi{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.ap .hi .lg{width:30px;height:30px;border-radius:9px;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:16px}
+.ap .hi b{display:block;font-size:15px;color:var(--ink);line-height:1.1}.ap .hi small{font-size:11px;color:var(--muted)}
+.ap .pg{background:var(--bg1);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.ap .pg div{height:7px;background:#fff;border-radius:9px;overflow:hidden;margin-top:4px}.ap .pg i{display:block;height:100%;width:0;background:var(--green);border-radius:9px;transition:width .4s}
+.ap .pg span{font-size:11.5px;font-weight:700;color:var(--vinho)}
+.ap .ds{display:flex;gap:4px;margin-bottom:8px}
+.ap .ds button{flex:1;border:1.5px solid #F1E1D9;background:#fff;border-radius:9px;padding:5px 0;font-family:inherit;font-size:10.5px;font-weight:800;color:var(--muted);cursor:pointer}
+.ap .ds button.ok{border-color:#9fdcb3;color:var(--gd)}.ap .ds button.sel{background:var(--c);border-color:var(--c);color:#fff}
+.ap .st{font-size:10.5px;font-weight:900;letter-spacing:.07em;color:var(--cd);margin:8px 2px 4px}
+.ap .tk{display:flex;align-items:center;gap:8px;width:100%;background:#fff;border:1.5px solid #F1E1D9;border-radius:11px;padding:8px 9px;margin-bottom:5px;font-family:inherit;font-size:12.5px;color:var(--ink);text-align:left;cursor:pointer;line-height:1.3}
+.ap .tk .c{flex:0 0 20px;height:20px;border-radius:50%;border:2px solid #cfc4be;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:900;transition:.2s}
+.ap .tk.ok{background:#F2FBF5}.ap .tk.ok .c{background:var(--green);border-color:var(--green)}.ap .tk.ok .t{color:var(--muted);text-decoration:line-through}
+.ap .tk .m{margin-left:auto;font-size:10.5px;color:var(--muted);font-weight:700;flex:0 0 auto}
+.ap .sos{width:100%;border:1.5px dashed var(--c);background:var(--bg1);color:var(--cd);font-family:inherit;font-weight:800;font-size:12.5px;border-radius:11px;padding:9px;margin-top:4px;cursor:pointer}
+.ap .cd{background:#fff;border:1.5px solid #F1E1D9;border-radius:11px;padding:7px 10px;margin-bottom:5px;font-size:12px}
+.ap .cd b{display:block;font-size:11px;color:var(--cd);font-weight:900}
+.ap .kd{background:#fff;border:1.5px solid #F1E1D9;border-radius:12px;padding:9px 10px;margin-bottom:7px}
+.ap .kd .kh{display:flex;align-items:center;gap:8px;margin-bottom:5px}.ap .kd .kh em{font-style:normal;font-size:20px}
+.ap .kd .kh b{font-size:13.5px;color:var(--ink)}.ap .kd .kh small{margin-left:auto;font-weight:900;color:#B8862B;font-size:13px}
+.ap .vz{text-align:center;padding:40px 6px 0}
+.ap .vz .big{font-size:46px}.ap .vz b{display:block;font-size:16px;color:var(--ink);margin:6px 0 4px}.ap .vz p{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.ap .mt{width:100%;border:0;border-radius:12px;padding:13px;background:var(--green);color:#fff;font-family:inherit;font-weight:900;font-size:14px;box-shadow:0 4px 0 var(--gd);cursor:pointer;animation:pulse 2s infinite}
+.ap .ld{text-align:center;padding:70px 10px 0;font-size:13px;color:var(--muted)}
+.ap .ld .sp{width:34px;height:34px;border:4px solid #F7C4B4;border-top-color:var(--c);border-radius:50%;margin:0 auto 12px;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ap .ld p{margin:4px 0;transition:.2s}.ap .ld p.ok{color:var(--gd);font-weight:700}
+</style>
 <!-- WIAPY: script do upsell entra aqui -->
 </head>
 <body>
@@ -187,21 +243,25 @@ cakto-upsell-reject::part(button){font-family:'Inter',system-ui,sans-serif;font-
   <div class="prog"><div class="t"><span>Pedido aprovado ✓</span><b id="pct">0%</b></div><div class="bar"><i id="pbar"></i></div><small>Seu acesso já está garantido. Falta só ajustar o seu plano.</small></div>
 
   <span class="alerta">⚠️ ESPERA, MÃE! ISSO SÓ APARECE AGORA</span>
-  <h1>Coloque a sua casa no <span class="hl">piloto automático</span>: ela se arruma sozinha, todo dia</h1>
+  <h1 class="h1big">Coloque a sua casa no <span class="hl">piloto automático</span></h1>
+  <p class="h1sub">Ela se arruma sozinha, todo dia.</p>
   <p class="sub">Você aperta <b>1 botão</b> e o app monta a sua <b>semana inteira</b>: o que arrumar, o que cozinhar, o que comprar e o que cada filho faz. Você só vai marcando ✓.</p>
 
   <div class="pa-promessa"><div><i>🏠</i>Casa de cada dia</div><div><i>🍲</i>Cardápio pronto</div><div><i>🛒</i>Lista de compras</div><div><i>🧒</i>Filhos ajudando</div></div>
 
   <h2>Veja funcionando <span class="hl">agora</span> 👇</h2>
   <p class="muted">Toque no botão do celular e veja a semana se montar sozinha.</p>
-  <div class="cel" id="cel">
-    <div class="nt"></div>
-    <div class="hd"><b>🏠 Minha semana no piloto</b><small id="hdsub">7 dias prontos em 1 toque</small></div>
-        <div class="dias" id="dias"></div>
-    <div class="corpo" id="corpo"><p class="vazio">Sua semana ainda está vazia.<br>Toque no botão aqui embaixo. ⬇️</p></div>
-    <button class="go" id="go">▶ MONTAR MINHA SEMANA</button>
+  <div class="iph" id="cel">
+    <i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i>
+    <div class="scr">
+      <div class="sb"><b>9:41</b><span class="di"></span><span class="ics"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.5 5.6 8.9a3.4 3.4 0 0 1 4.8 0Z"/><path d="M3.4 6.7a6.5 6.5 0 0 1 9.2 0l-1.4 1.5a4.5 4.5 0 0 0-6.4 0Z"/><path d="M1.1 4.4a9.8 9.8 0 0 1 13.8 0l-1.4 1.5a7.8 7.8 0 0 0-11 0Z"/></svg><span class="bat"><i></i></span></span></div>
+      <div class="ap" id="ap"></div>
+      <div class="tb" id="tb"></div>
+      <div class="hb"></div>
+      <div class="tst" id="tst"></div>
+    </div>
   </div>
-  <p class="dica" id="dicadia" hidden>👆 Toque nos dias pra ver cada um</p>
+  <p class="dica" id="dicadia">👆 Mexa à vontade: marque tarefas, troque de dia e veja as outras abas</p>
   <a class="btn-sim" href="#oferta" id="sim-topo" style="animation:none;font-size:16px;padding:14px">QUERO A MINHA CASA NO PILOTO ⬇</a>
 
   <h2>Como a casa <span class="hl">se arruma sozinha</span></h2>
@@ -217,6 +277,15 @@ cakto-upsell-reject::part(button){font-family:'Inter',system-ui,sans-serif;font-
     <div class="yes"><b>COM O PILOTO</b><p>✓ O dia já vem decidido</p><p>✓ Cardápio da semana pronto</p><p>✓ Lista de compras já separada</p><p>✓ Cada filho com a sua tarefa</p></div>
   </div>
   <div class="ganhos"><div><b>30s</b>pra montar a semana</div><div><b>0</b>decisões no dia</div><div><b>1h</b>a mais por dia</div></div>
+
+  <h2>O que vem <span class="hl">dentro do Piloto</span></h2>
+  <div class="dentro">
+    <p>📅 <span><b>Semana inteira montada em 30 segundos</b>Os 7 dias prontos, com o que fazer em cada horário.</span></p>
+    <p>🧹 <span><b>1 cômodo por dia, sem faxinão</b>Cozinha, banheiro, quartos, sala, roupa: cada um tem o seu dia e leva só 15 minutos.</span></p>
+    <p>⏰ <span><b>Tarefas encaixadas nos horários das crianças</b>Acordou, almoçou, dormiu: a casa entra nesses momentos.</span></p>
+    <p>🔁 <span><b>Semana nova toda segunda, sozinha</b>Você não precisa planejar nada nunca mais.</span></p>
+    <p>✅ <span><b>Progresso do dia na palma da mão</b>Marque ✓ e veja a casa ficando pronta ao longo do dia.</span></p>
+  </div>
 
   <h2>E você ainda leva <span class="hl">3 bônus</span></h2>
   <div class="bonus">
@@ -252,48 +321,69 @@ const CONFIG = {
 const track=(t,n,p)=>{try{if(typeof fbq==='function'){t==='std'?fbq('track',n,p||{}):fbq('trackCustom',n,Object.assign({pagina:CONFIG.pagina},p||{}));}}catch(e){}};
 track('c', CONFIG.pagina+'_view');
 
-/* ---------- demonstração: a semana se monta sozinha ---------- */
-const DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
-const SEMANA=[
- {casa:['☀️ Manhã: louça do café (5 min)','🍽️ Almoço: bancada e fogão (5 min)','🌙 Noite: cozinha zerada antes de dormir (5 min)'],com:'Frango desfiado com arroz · Sopa de legumes',fi:['Ana (6): pôr a mesa ⭐','Pedro (3): guardar os brinquedos no cesto ⭐']},
- {casa:['☀️ Manhã: banheiro rápido (pia e espelho)','🍽️ Almoço: louça do almoço','🌙 Noite: toalhas no varal'],com:'Escondidinho de frango · Omelete com salada',fi:['Ana (6): toalha no lugar ⭐','Pedro (3): escovar os dentes sozinho ⭐']},
- {casa:['☀️ Manhã: quartos (camas feitas com eles)','🍽️ Almoço: louça do almoço','🌙 Noite: roupa suja no cesto'],com:'Macarrão com carne moída · Caldo de feijão',fi:['Ana (6): arrumar a própria cama ⭐','Pedro (3): levar a roupa pro cesto ⭐']},
- {casa:['☀️ Manhã: sala (tudo de volta pro lugar)','🍽️ Almoço: bancada e fogão','🌙 Noite: brinquedos no cesto (3 min)'],com:'Carne de panela com batata · Sanduíche quente',fi:['Ana (6): regar as plantas ⭐','Pedro (3): guardar os sapatos ⭐']},
- {casa:['☀️ Manhã: máquina de roupa','🍽️ Almoço: louça do almoço','🌙 Noite: roupa dobrada vendo TV'],com:'Peixe assado · Pizza caseira de frigideira',fi:['Ana (6): separar as meias ⭐','Pedro (3): ajudar a dobrar os panos ⭐']},
- {casa:['☀️ Manhã: geladeira (tirar o que venceu)','🛒 Mercado com a lista pronta','🌙 Noite: livre 💛'],com:'Arroz carreteiro · Lanche em família',fi:['Ana (6): conferir a lista do mercado ⭐','Pedro (3): guardar as compras leves ⭐']},
- {casa:['☀️ Manhã: preparo-base da semana (20 min)','🍽️ Almoço: louça do almoço','🌙 Noite: livre 💛'],com:'Feijão da semana · Frango assado',fi:['Ana (6): ajudar no preparo ⭐','Pedro (3): lavar as frutas ⭐']}
-];
-const diasEl=document.getElementById('dias'), corpo=document.getElementById('corpo'), go=document.getElementById('go');
-diasEl.innerHTML=DIAS.map((d,i)=>`<span data-i="${i}">${d}</span>`).join('');
-let pronto=false, rodando=false;
-function mostraDia(i){
-  const s=SEMANA[i];
-  diasEl.querySelectorAll('span').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));
-  corpo.innerHTML=`<div class="bl"><b>🏠 CASA · ${DIAS[i].toUpperCase()}</b>${s.casa.map(t=>`<p><i></i>${t}</p>`).join('')}</div>
-   <div class="bl"><b>🍲 CARDÁPIO</b><p>${s.com}</p></div>
-   <div class="bl"><b>🧒 MODO FAMÍLIA</b>${s.fi.map(t=>`<p><i></i>${t}</p>`).join('')}</div>`;
-  [...corpo.querySelectorAll('.bl')].forEach((b,k)=>setTimeout(()=>b.classList.add('on'),80+k*160));
+/* ---------- demonstração: um app de verdade dentro do celular ---------- */
+const D3=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const W=[
+ {casa:[['☀️ Louça do café',5],['🍽️ Bancada e fogão',5],['🌙 Cozinha zerada',5]],a:'Frango desfiado com arroz',j:'Sopa de legumes'},
+ {casa:[['☀️ Banheiro: pia e espelho',5],['🍽️ Louça do almoço',5],['🌙 Toalhas no varal',3]],a:'Escondidinho de frango',j:'Omelete com salada'},
+ {casa:[['☀️ Camas feitas com eles',5],['🍽️ Louça do almoço',5],['🌙 Roupa suja no cesto',3]],a:'Macarrão com carne moída',j:'Caldo de feijão'},
+ {casa:[['☀️ Sala: tudo no lugar',5],['🍽️ Bancada e fogão',5],['🌙 Brinquedos no cesto',3]],a:'Carne de panela com batata',j:'Sanduíche quente'},
+ {casa:[['☀️ Máquina de roupa',5],['🍽️ Louça do almoço',5],['🌙 Roupa dobrada vendo TV',10]],a:'Peixe assado',j:'Pizza de frigideira'},
+ {casa:[['☀️ Geladeira: tirar o vencido',5],['🛒 Mercado com a lista pronta',30],['🌙 Noite livre 💛',0]],a:'Arroz carreteiro',j:'Lanche em família'},
+ {casa:[['☀️ Preparo-base da semana',20],['🍽️ Louça do almoço',5],['🌙 Noite livre 💛',0]],a:'Feijão da semana',j:'Frango assado'}];
+const KIDS=[{n:'Ana',i:6,e:'👧',t:['Pôr a mesa','Arrumar a própria cama','Regar as plantas']},{n:'Pedro',i:3,e:'👦',t:['Guardar os brinquedos no cesto','Levar a roupa pro cesto','Guardar os sapatos']}];
+const COMPRAS=[['Hortifrúti',['Batata','Cenoura','Cebola','Tomate','Banana','Maçã']],['Açougue',['Frango (1,5 kg)','Carne moída (500 g)','Peixe (600 g)','Ovos (1 dúzia)']],['Mercearia',['Arroz','Feijão','Macarrão','Farinha de trigo']],['Frios e padaria',['Queijo','Presunto','Pão de forma']]];
+const ST={fase:'vazio',tab:'sem',dia:0,ok:{},kid:{},cp:{},sos:{}};
+const ap=document.getElementById('ap'), tb=document.getElementById('tb');
+const total=()=>W.reduce((n,d,i)=>n+tarefas(i).length,0), feitas=()=>Object.keys(ST.ok).filter(k=>ST.ok[k]).length;
+const tarefas=i=>ST.sos[i]?[['🆘 Louça do dia',10],['🆘 Comida simples',15]]:W[i].casa.filter(t=>t[1]>0);
+function toast(t){const e=document.getElementById('tst');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1700);}
+function tabs(){const T=[['sem','📅','Semana'],['car','🍲','Cardápio'],['cmp','🛒','Compras'],['fam','🧒','Família']];
+ tb.innerHTML=T.map(t=>`<button data-tab="${t[0]}" class="${ST.tab===t[0]?'on':''}"><i>${t[1]}</i>${t[2]}</button>`).join('');}
+function cab(sub){const f=feitas(),t=total(),p=t?Math.round(f/t*100):0;
+ return `<div class="hi"><span class="lg">🏠</span><span><b>Casa no piloto</b><small>${sub}</small></span></div>
+ <div class="pg"><span>✓ ${f} de ${t} tarefas da semana</span><div><i style="width:${p}%"></i></div></div>`;}
+function tela(){
+ tabs();
+ if(ST.fase==='vazio'){ap.innerHTML=`<div class="vz"><div class="big">🏠</div><b>Sua semana ainda está vazia</b><p>Toque no botão e o app monta os 7 dias pra você: casa, cardápio, compras e tarefas dos filhos.</p><button class="mt" data-a="montar">▶ MONTAR MINHA SEMANA</button></div>`;return;}
+ if(ST.fase==='montando') return;
+ if(ST.tab==='sem'){const i=ST.dia;
+  ap.innerHTML=cab('Semana de 8 a 14 · pronta ✓')+`<div class="ds">${D3.map((d,k)=>`<button data-a="dia" data-i="${k}" class="${k===i?'sel':''} ${tarefas(k).every((_,j)=>ST.ok[k+'-'+j])?'ok':''}">${d}</button>`).join('')}</div>
+  <div class="st">🏠 CASA · ${D3[i].toUpperCase()}</div>${tarefas(i).map((t,j)=>{const k=i+'-'+j,o=ST.ok[k];return `<button class="tk ${o?'ok':''}" data-a="tk" data-k="${k}"><span class="c">${o?'✓':''}</span><span class="t">${t[0]}</span><span class="m">${t[1]} min</span></button>`;}).join('')}
+  <div class="st">🍲 HOJE TEM</div><div class="cd"><b>ALMOÇO</b>${W[i].a}</div><div class="cd"><b>JANTAR</b>${W[i].j}</div>
+  <button class="sos" data-a="sos">${ST.sos[i]?'↩️ Voltar o dia normal':'🆘 Meu dia desandou'}</button>`;}
+ if(ST.tab==='car') ap.innerHTML=cab('Cardápio da semana')+W.map((d,k)=>`<div class="cd"><b>${D3[k].toUpperCase()}</b>☀️ ${d.a}<br>🌙 ${d.j}</div>`).join('');
+ if(ST.tab==='cmp'){const n=COMPRAS.reduce((a,c)=>a+c[1].length,0),f=Object.keys(ST.cp).filter(k=>ST.cp[k]).length;
+  ap.innerHTML=cab(`Lista da semana · ${f} de ${n} no carrinho`)+COMPRAS.map((c,ci)=>`<div class="st">🛒 ${c[0].toUpperCase()}</div>`+c[1].map((it,ii)=>{const k=ci+'-'+ii,o=ST.cp[k];return `<button class="tk ${o?'ok':''}" data-a="cp" data-k="${k}"><span class="c">${o?'✓':''}</span><span class="t">${it}</span></button>`;}).join('')).join('');}
+ if(ST.tab==='fam') ap.innerHTML=cab('Modo Família · tarefas de hoje')+KIDS.map((c,ci)=>{const est=c.t.filter((_,ti)=>ST.kid[ci+'-'+ti]).length;
+  return `<div class="kd"><div class="kh"><em>${c.e}</em><b>${c.n}, ${c.i} anos</b><small>⭐ ${est}</small></div>${c.t.map((t,ti)=>{const k=ci+'-'+ti,o=ST.kid[k];return `<button class="tk ${o?'ok':''}" data-a="kid" data-k="${k}"><span class="c">${o?'✓':''}</span><span class="t">${t}</span><span class="m">${o?'⭐':''}</span></button>`;}).join('')}</div>`;}).join('');
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function montar(){
-  if(rodando) return; rodando=true; track('c',CONFIG.pagina+'_demo');
-  go.textContent='Montando a sua semana…';
-  corpo.innerHTML='<p class="vazio">🤖 Encaixando a casa nos horários das crianças…</p>';
-  for(let i=0;i<7;i++){ await sleep(260); diasEl.children[i].classList.add('ok'); }
-  await sleep(250);
-  document.getElementById('hdsub').textContent='Semana de 8 a 14 · pronta ✓';
-  go.textContent='✓ SEMANA PRONTA · lista com 23 itens'; go.classList.add('feito');
-  document.getElementById('dicadia').hidden=false;
-  pronto=true; rodando=false; mostraDia(0);
+ if(ST.fase!=='vazio') return; ST.fase='montando'; track('c',CONFIG.pagina+'_demo');
+ const P=['Lendo os horários das crianças','Separando 1 cômodo por dia','Montando o cardápio dos 7 dias','Fazendo a lista de compras','Dividindo as tarefas dos filhos'];
+ ap.innerHTML=`<div class="ld"><div class="sp"></div>${P.map(x=>`<p>${x}…</p>`).join('')}</div>`;
+ const ps=ap.querySelectorAll('.ld p');
+ for(const p of ps){await sleep(380);p.classList.add('ok');p.textContent='✓ '+p.textContent.replace('…','');}
+ await sleep(350); ST.fase='pronto'; tela(); toast('✓ Semana pronta! Marque as tarefas');
 }
-go.addEventListener('click',()=>{ if(!pronto) montar(); else { document.querySelector('.preco').scrollIntoView({behavior:'smooth',block:'center'}); } });
-diasEl.addEventListener('click',e=>{ const s=e.target.closest('span'); if(s&&pronto) mostraDia(+s.dataset.i); });
+document.getElementById('cel').addEventListener('click',e=>{
+ const t=e.target.closest('[data-tab]'); if(t&&ST.fase==='pronto'){ST.tab=t.dataset.tab;tela();track('c',CONFIG.pagina+'_aba',{aba:ST.tab});return;}
+ const b=e.target.closest('[data-a]'); if(!b) return; const a=b.dataset.a;
+ if(a==='montar') montar();
+ if(a==='dia'){ST.dia=+b.dataset.i;tela();}
+ if(a==='tk'){ST.ok[b.dataset.k]=!ST.ok[b.dataset.k];tela(); if(ST.ok[b.dataset.k]) toast(tarefas(ST.dia).every((_,j)=>ST.ok[ST.dia+'-'+j])?'🎉 Dia encaixado! Agora é brincar':'✓ Feito!');}
+ if(a==='cp'){ST.cp[b.dataset.k]=!ST.cp[b.dataset.k];tela();}
+ if(a==='kid'){ST.kid[b.dataset.k]=!ST.kid[b.dataset.k];tela(); if(ST.kid[b.dataset.k]) toast('⭐ +1 estrela!');}
+ if(a==='sos'){const i=ST.dia;ST.sos[i]=!ST.sos[i];Object.keys(ST.ok).forEach(k=>{if(k.indexOf(i+'-')===0)delete ST.ok[k];});tela();toast(ST.sos[i]?'Dia refeito: só o essencial. Sem culpa 💛':'Dia normal de volta');}
+});
+tela();
 /* monta sozinho quando o celular aparece na tela (se ela não tocar) */
 (function(){ const c=document.getElementById('cel'); if(!('IntersectionObserver' in window)) return;
-  const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(()=>{ if(!pronto) montar(); },1800); } },{threshold:.6}); io.observe(c); })();
+  const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(montar,2200); } },{threshold:.55}); io.observe(c); })();
 
 /* ---------- valor ---------- */
-const VALORES=[["🏠 Casa no Piloto Automático","R$97,00"],["🍲 Bônus 1: Cardápio automático + lista de compras","R$47,00"],["🧒 Bônus 2: Modo Família","R$37,00"],["🆘 Bônus 3: Dia desandou? Refaça em 1 toque","R$27,00"],["Valor total","R$208,00","tot"]];
+const VALORES=[["📅 Semana inteira montada em 30 segundos","R$27,00"],["🧹 1 cômodo por dia, sem faxinão","R$21,00"],["⏰ Tarefas nos horários das crianças","R$19,00"],["🔁 Semana nova toda segunda","R$15,00"],["✅ Progresso do dia na palma da mão","R$15,00"],["🍲 Bônus 1: Cardápio automático + lista de compras","R$47,00"],["🧒 Bônus 2: Modo Família","R$37,00"],["🆘 Bônus 3: Dia desandou? Refaça em 1 toque","R$27,00"],["Valor total","R$208,00","tot"]];
 document.getElementById('valor').innerHTML=VALORES.map(v=>`<div class="${v[2]||''}"><span>${v[0]}</span><em>${v[1]}</em></div>`).join('');
 
 /* ---------- progresso ---------- */
