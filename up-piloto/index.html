@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mãe Presente | Casa no Piloto Automático</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2785C">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2 2.6 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.4v-5.2h3.6V21h4.4a1 1 0 0 0 1-1v-8.3l.9.8a1 1 0 0 0 1.3-1.5Z' fill='%23F2785C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..900&display=swap" rel="stylesheet">
+<!-- PIXEL DA META -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','3272178922977490');fbq('track','PageView');</script>
+<style>
+:root{--c:#F2785C;--cd:#D9573A;--cl:#F7C4B4;--bg1:#FFF4EF;--ink:#151515;--txt:#3d3d3d;--muted:#6b6b6b;--vinho:#3A1930;--green:#16A34A;--gd:#0f7a37;--red:#DC2626}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--txt);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;padding:0 16px 40px;text-align:center}
+.logo{display:inline-flex;align-items:center;gap:7px;font-weight:900;font-size:16px;letter-spacing:.04em;color:var(--vinho);margin:14px 0 10px}
+.logo svg{width:22px;height:22px}
+/* progresso */
+.prog{background:var(--bg1);border:1.5px solid var(--cl);border-radius:14px;padding:10px 12px;text-align:left}
+.prog .t{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--vinho)}
+.prog .t b{color:var(--green)}
+.prog .bar{height:10px;border-radius:99px;background:#fff;margin-top:7px;overflow:hidden;border:1px solid var(--cl)}
+.prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c),var(--cd));transition:width 1.4s ease}
+.prog small{display:block;font-size:12px;color:var(--muted);margin-top:5px}
+.alerta{display:inline-block;margin:16px 0 6px;background:#FDE8E8;color:var(--red);font-weight:900;font-size:13px;letter-spacing:.05em;padding:6px 12px;border-radius:99px}
+h1{font-size:27px;line-height:1.18;font-weight:900;color:var(--ink);letter-spacing:-.01em;margin:6px 0 10px}
+h1 .hl{color:var(--cd)}
+.sub{font-size:16.5px;color:var(--txt);margin-bottom:6px}
+.sub b{color:var(--vinho)}
+h2{font-size:21px;line-height:1.25;font-weight:900;color:var(--ink);margin:30px 0 6px}
+h2 .hl{color:var(--cd)}
+.muted{font-size:14.5px;color:var(--muted)}
+/* botões */
+.cta{display:block;width:100%;border:0;border-radius:14px;padding:17px 14px;font-family:inherit;font-weight:900;font-size:18px;color:#fff;background:var(--green);box-shadow:0 5px 0 var(--gd);cursor:pointer;text-align:center;text-decoration:none;margin:18px 0 8px;animation:pulse 2.2s infinite;line-height:1.25}
+.cta small{display:block;font-size:12.5px;font-weight:600;opacity:.92;margin-top:2px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.nao{display:block;margin:14px auto 0;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;background:none;border:0;font-family:inherit;cursor:pointer}
+/* botões da Cakto com o nosso visual */
+cakto-upsell-buttons.ck{display:block;margin-top:18px}
+.nao[hidden]{display:none}
+cakto-upsell-accept{display:block;width:100%;animation:pulse 2.2s infinite}
+cakto-upsell-accept::part(button){display:block;width:100%;border:0;border-radius:14px;padding:17px 14px;font-family:'Inter',system-ui,sans-serif;font-weight:900;font-size:18px;line-height:1.25;color:#fff;background:var(--green);box-shadow:0 5px 0 var(--gd);cursor:pointer}
+cakto-upsell-accept::part(button):disabled{opacity:.6}
+cakto-upsell-reject{display:block;text-align:center;margin-top:8px}
+cakto-upsell-reject::part(button){font-family:'Inter',system-ui,sans-serif;font-size:13.5px;font-weight:400;color:var(--muted);text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer;margin-top:6px}
+/* áudio estilo WhatsApp */
+.wa2{margin:16px 0 4px;background:#EFEAE2;border-radius:16px;padding:12px 10px}
+.wa2 .bub{display:flex;align-items:center;gap:10px;background:#fff;border-radius:4px 14px 14px 14px;padding:10px 10px 8px 6px;box-shadow:0 1px 1.5px rgba(0,0,0,.13);position:relative;text-align:left}
+.wa2 .bub::before{content:'';position:absolute;left:-8px;top:0;border-top:10px solid #fff;border-left:9px solid transparent}
+.wa2 .pl{flex:0 0 40px;height:40px;border:0;background:none;color:#54656F;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.wa2 .pl svg{width:30px;height:30px}
+.wa2 .wv{flex:1;min-width:0}
+.wa2 .bars{position:relative;height:30px;display:flex;align-items:center;gap:2px;cursor:pointer}
+.wa2 .bars i{flex:1;min-width:2px;max-width:3.5px;border-radius:2px;background:#B7C0C4}
+.wa2 .bars i.on{background:#4FB6EC}
+.wa2 .dot{position:absolute;top:50%;left:0;width:13px;height:13px;border-radius:50%;background:#4FB6EC;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #fff}
+.wa2 .tm{display:flex;justify-content:space-between;font-size:11.5px;color:#667781;margin-top:3px}
+.wa2 .av{flex:0 0 50px;height:50px;border-radius:50%;position:relative;background:#FCE0D6}
+.wa2 .av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.wa2 .mic{position:absolute;left:-4px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#fff;color:#25D366;display:flex;align-items:center;justify-content:center}
+.wa2 .mic svg{width:15px;height:15px}
+.wa2.tocando .mic{color:#4FB6EC}
+.wa2 .toque{display:none;margin:8px 0 0;font-size:14px;font-weight:800;color:var(--cd)}
+.wa2.travado .toque{display:block;animation:pulse 1.6s infinite}
+.wa2.travado .pl{color:var(--cd);animation:pulse 1.6s infinite}
+.wa2 .quem{font-size:12px;font-weight:700;color:#667781;text-align:left;margin:0 0 6px 4px}
+/* conceito */
+.conceito{background:var(--vinho);color:#fff;border-radius:18px;padding:18px 16px;margin:26px 0 0}
+.conceito .eq{font-size:13px;font-weight:800;letter-spacing:.08em;color:#FFD15C}
+.conceito h3{font-size:22px;font-weight:900;line-height:1.2;margin:6px 0 6px}
+.conceito p{font-size:15px;opacity:.95}
+/* esteira dos assistentes */
+.esteira{overflow:hidden;margin:10px -16px 0;padding:6px 0 10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.esteira .trilho{display:flex;gap:10px;width:max-content;animation:esteira 50s linear infinite;will-change:transform}
+.esteira.pausa .trilho{animation-play-state:paused}
+@keyframes esteira{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 5px))}}
+.ag{all:unset;box-sizing:border-box;display:block;flex:0 0 172px;background:#fff;border:2px solid #F3D7CD;border-radius:16px;overflow:hidden;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.05);transition:border-color .15s}
+.ag.sel{border-color:var(--c);box-shadow:0 0 0 3px rgba(242,120,92,.22)}
+.ag .ph{display:flex;position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#FFE3D8,#FBC9B6);display:flex;align-items:center;justify-content:center;font-size:44px}
+.ag .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ag .live{position:absolute;top:7px;left:7px;font-size:10px;font-weight:900;letter-spacing:.05em;color:#fff;background:rgba(22,163,74,.92);border-radius:99px;padding:2px 7px;display:flex;align-items:center;gap:4px}
+.ag .live::before{content:'';width:5px;height:5px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.ag .tx{display:block;padding:8px 10px 10px}
+.ag b{display:block;font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.2}
+.ag small{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px}
+.tela{margin-top:4px;border-radius:16px;overflow:hidden;border:1.5px solid #E6DED9;text-align:left;background:#EFEAE2}
+.tela .topo{display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;padding:9px 12px}
+.tela .fa{flex:0 0 36px;height:36px;border-radius:50%;background:#FFE3D8;display:flex;align-items:center;justify-content:center;font-size:19px;overflow:hidden;position:relative}
+.tela .fa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tela .tn b{display:block;font-size:15px;font-weight:800;line-height:1.2}
+.tela .tn small{display:block;font-size:11.5px;opacity:.9}
+.conv{display:flex;flex-direction:column;gap:8px;padding:12px 10px;min-height:210px}
+.msg{max-width:86%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.08);white-space:pre-line}
+.msg.me{align-self:flex-end;background:#D9FDD3;border-top-right-radius:3px}
+.msg.ai{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.msg.ai b{color:var(--cd)}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA5AB;animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.dica{font-size:13px;color:var(--muted);margin-top:8px}
+.vt{font-size:13px;font-weight:800;color:var(--vinho);letter-spacing:.02em;margin:22px 0 0}
+/* comparação */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:left}
+.cmp>div{border-radius:16px;padding:14px 12px}
+.cmp .no{background:#F6F2F0}
+.cmp .yes{background:#E7F7EC;border:2px solid var(--green)}
+.cmp b{display:block;font-size:13px;font-weight:900;margin-bottom:8px;text-align:center;line-height:1.25}
+.cmp .no b{color:var(--muted)} .cmp .yes b{color:var(--gd)}
+.cmp p{font-size:13.5px;margin:7px 0;color:var(--ink);line-height:1.35}
+.ganhos{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.ganhos div{flex:1;background:var(--bg1);border-radius:12px;padding:10px 4px;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.2}
+.ganhos b{display:block;font-size:17px;font-weight:900;color:var(--cd)}
+/* preço */
+.valor{margin-top:8px;border:1.5px solid #eee;border-radius:14px;padding:4px 12px;text-align:left}
+.valor div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #eee;font-size:13px;color:var(--ink)}
+.valor div:last-child{border:0}
+.valor em{font-style:normal;font-weight:700;color:var(--muted);text-decoration:line-through}
+.valor .tot{font-weight:900;font-size:14.5px;padding:7px 0 5px}
+.valor .tot em{color:var(--red)}
+.timer{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;border-radius:12px;padding:9px 12px;margin:18px 0 0;font-size:14.5px;font-weight:700;box-shadow:0 4px 0 #A51C1C}
+.timer b{font-size:20px;font-weight:900;color:var(--red);background:#fff;border-radius:8px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.preco{margin-top:14px}
+.preco .de{font-size:18px;font-weight:800;color:var(--red);text-decoration:line-through}
+.preco .por{font-size:15px;font-weight:700;color:var(--ink)}
+.preco .val{font-size:46px;font-weight:900;color:var(--green);line-height:1.05;letter-spacing:-.02em}
+.preco small{display:block;font-size:13.5px;color:var(--muted)}
+.garantia{display:flex;gap:12px;align-items:center;background:var(--bg1);border-radius:16px;padding:12px 14px;margin-top:14px;text-align:left;font-size:13.5px;color:var(--ink)}
+.garantia .s{flex:0 0 88px;height:88px;position:relative}
+.garantia .s img{width:100%;height:100%;object-fit:contain}
+.garantia .s span{display:none}
+.garantia .s.css span{display:flex;width:100%;height:100%;border-radius:50%;flex-direction:column;align-items:center;justify-content:center;font-weight:900;line-height:1;font-size:24px;color:#5A3A08;background:radial-gradient(circle at 35% 30%,#FFF1B8,#E9B949 45%,#B8862B 100%);box-shadow:inset 0 0 0 3px #FBE39A,inset 0 0 0 5px #B8862B,0 3px 8px rgba(0,0,0,.18)}
+.garantia .s.css small{font-size:9px;letter-spacing:.08em;margin-top:2px}
+.rod{font-size:11.5px;color:#9a9a9a;margin-top:26px}
+</style>
+<style>
+.btn-sim{display:block;width:100%;border:0;border-radius:14px;padding:17px 14px;font-family:'Inter',system-ui,sans-serif;font-weight:900;font-size:18px;line-height:1.25;color:#fff;background:var(--green);box-shadow:0 5px 0 var(--gd);cursor:pointer;margin-top:18px;animation:pulse 2.2s infinite;text-decoration:none}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.pa-promessa{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.pa-promessa div{background:var(--bg1);border-radius:12px;padding:9px 3px;font-size:11px;font-weight:700;color:var(--vinho);line-height:1.2}
+.pa-promessa i{display:block;font-style:normal;font-size:22px;margin-bottom:3px}
+.cel{margin:14px auto 0;max-width:340px;border:9px solid #1d1d1f;border-radius:34px;background:#FFF8F4;overflow:hidden;text-align:left;box-shadow:0 12px 30px rgba(58,25,48,.18);position:relative}
+.cel .nt{height:20px;background:#1d1d1f;width:42%;margin:0 auto;border-radius:0 0 14px 14px}
+.cel .hd{background:var(--c);color:#fff;padding:10px 14px}
+.cel .hd b{display:block;font-size:15px;font-weight:900}
+.cel .hd small{font-size:11.5px;opacity:.92}
+.cel .dias{display:flex;gap:5px;padding:10px 10px 4px;overflow:hidden}
+.cel .dias span{flex:1;text-align:center;font-size:11px;font-weight:800;color:var(--muted);background:#fff;border:1.5px solid #F1E1D9;border-radius:9px;padding:5px 0;transition:.25s}
+.cel .dias span.ok{background:#E7F7EC;border-color:var(--green);color:var(--gd)}
+.cel .dias span.sel{background:var(--c);border-color:var(--c);color:#fff}
+.cel .corpo{padding:6px 10px 12px;min-height:292px}
+.cel .bl{background:#fff;border:1.5px solid #F1E1D9;border-radius:12px;padding:8px 10px;margin-top:7px;opacity:0;transform:translateY(8px);transition:.35s}
+.cel .bl.on{opacity:1;transform:none}
+.cel .bl b{display:block;font-size:11.5px;letter-spacing:.06em;color:var(--cd);font-weight:900;margin-bottom:3px}
+.cel .bl p{font-size:13px;color:var(--ink);line-height:1.35;display:flex;gap:6px;align-items:flex-start;margin:3px 0}
+.cel .bl p i{font-style:normal;flex:0 0 auto;width:16px;height:16px;border-radius:50%;border:2px solid #cfc4be;margin-top:1px}
+.cel .vazio{font-size:13.5px;color:var(--muted);text-align:center;padding:60px 18px 0}
+.cel .go{display:block;width:calc(100% - 20px);margin:0 10px 12px;border:0;border-radius:12px;padding:13px;background:var(--vinho);color:#fff;font-weight:900;font-size:15px;font-family:inherit;cursor:pointer}
+.cel .go.feito{background:var(--green)}
+.cel .rel{position:absolute;right:12px;top:30px;font-size:11px;background:#fff;color:var(--cd);font-weight:800;border-radius:99px;padding:3px 9px;opacity:0;transition:.3s}
+.cel .rel.on{opacity:1}
+.passos3{text-align:left;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.passos3 div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1.5px solid #F1E1D9;border-radius:14px;padding:12px}
+.passos3 em{flex:0 0 32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-weight:900;display:flex;align-items:center;justify-content:center}
+.passos3 b{display:block;color:var(--ink);font-size:15.5px}
+.passos3 span{font-size:14px;color:var(--txt)}
+.bonus{text-align:left;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.bonus div{border:2px dashed var(--c);border-radius:16px;padding:12px 14px;background:var(--bg1);position:relative}
+.bonus small{display:inline-block;background:var(--vinho);color:#FFD15C;font-weight:900;font-size:11px;letter-spacing:.08em;border-radius:99px;padding:2px 9px}
+.bonus b{display:block;font-size:16px;color:var(--ink);margin:5px 0 2px}
+.bonus p{font-size:14px;margin:0}
+.bonus em{position:absolute;right:12px;top:12px;font-style:normal;font-size:12.5px;font-weight:800;color:var(--red);text-decoration:line-through}
+.depo{background:#fff;border:1.5px solid #F1E1D9;border-radius:16px;padding:12px 14px;text-align:left;margin-top:12px;font-size:14.5px}
+.depo b{color:var(--vinho)}
+</style>
+<!-- WIAPY: script do upsell entra aqui -->
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.6 11a1 1 0 0 0 1.3 1.5l.9-.8V20a1 1 0 0 0 1 1h4.4v-5.2h3.6V21h4.4a1 1 0 0 0 1-1v-8.3l.9.8a1 1 0 0 0 1.3-1.5Z" fill="#F2785C"/><path d="M12 13.9c-.9-1-2.6-.6-2.6.8 0 1.1 1.4 2 2.6 2.9 1.2-.9 2.6-1.8 2.6-2.9 0-1.4-1.7-1.8-2.6-.8Z" fill="#fff"/></svg>MÃE PRESENTE</div>
+
+  <div class="prog"><div class="t"><span>Pedido aprovado ✓</span><b id="pct">0%</b></div><div class="bar"><i id="pbar"></i></div><small>Seu acesso já está garantido. Falta só ajustar o seu plano.</small></div>
+
+  <span class="alerta">⚠️ ESPERA, MÃE! ISSO SÓ APARECE AGORA</span>
+  <h1>Coloque a sua casa no <span class="hl">piloto automático</span>: ela se arruma sozinha, todo dia</h1>
+  <p class="sub">Você aperta <b>1 botão</b> e o app monta a sua <b>semana inteira</b>: o que arrumar, o que cozinhar, o que comprar e o que cada filho faz. Você só vai marcando ✓.</p>
+
+  <div class="pa-promessa"><div><i>🏠</i>Casa de cada dia</div><div><i>🍲</i>Cardápio pronto</div><div><i>🛒</i>Lista de compras</div><div><i>🧒</i>Filhos ajudando</div></div>
+
+  <h2>Veja funcionando <span class="hl">agora</span> 👇</h2>
+  <p class="muted">Toque no botão do celular e veja a semana se montar sozinha.</p>
+  <div class="cel" id="cel">
+    <div class="nt"></div>
+    <div class="hd"><b>🏠 Minha semana no piloto</b><small id="hdsub">7 dias prontos em 1 toque</small></div>
+        <div class="dias" id="dias"></div>
+    <div class="corpo" id="corpo"><p class="vazio">Sua semana ainda está vazia.<br>Toque no botão aqui embaixo. ⬇️</p></div>
+    <button class="go" id="go">▶ MONTAR MINHA SEMANA</button>
+  </div>
+  <p class="dica" id="dicadia" hidden>👆 Toque nos dias pra ver cada um</p>
+  <a class="btn-sim" href="#oferta" id="sim-topo" style="animation:none;font-size:16px;padding:14px">QUERO A MINHA CASA NO PILOTO ⬇</a>
+
+  <h2>Como a casa <span class="hl">se arruma sozinha</span></h2>
+  <div class="passos3">
+    <div><em>1</em><p><b>Você responde 3 perguntas</b><span>Quais dias são mais corridos, quantos filhos e a idade de cada um.</span></p></div>
+    <div><em>2</em><p><b>O app monta os 7 dias</b><span>Cada dia tem só 3 tarefas pequenas, encaixadas nos horários das crianças. Um cômodo por dia, sem faxinão.</span></p></div>
+    <div><em>3</em><p><b>Você só segue e marca ✓</b><span>Abriu o app, já sabe o que fazer. Toda segunda a semana nova chega pronta.</span></p></div>
+  </div>
+
+  <h2>Por que a casa <span class="hl">para de bagunçar</span></h2>
+  <div class="cmp">
+    <div class="no"><b>SEM O PILOTO</b><p>✕ Todo dia você decide o que fazer</p><p>✕ "O que eu faço de janta?" às 18h</p><p>✕ Volta do mercado e esqueceu metade</p><p>✕ Só você arruma a casa</p></div>
+    <div class="yes"><b>COM O PILOTO</b><p>✓ O dia já vem decidido</p><p>✓ Cardápio da semana pronto</p><p>✓ Lista de compras já separada</p><p>✓ Cada filho com a sua tarefa</p></div>
+  </div>
+  <div class="ganhos"><div><b>30s</b>pra montar a semana</div><div><b>0</b>decisões no dia</div><div><b>1h</b>a mais por dia</div></div>
+
+  <h2>E você ainda leva <span class="hl">3 bônus</span></h2>
+  <div class="bonus">
+    <div><small>BÔNUS 1</small><em>R$47</em><b>🍲 Cardápio automático + lista de compras</b><p>O app escolhe almoço e janta dos 7 dias e já separa a lista de compras por corredor do mercado.</p></div>
+    <div><small>BÔNUS 2</small><em>R$37</em><b>🧒 Modo Família</b><p>Tarefas do dia pra cada filho, pela idade, com estrelas. Eles ajudam sem você precisar pedir 10 vezes.</p></div>
+    <div><small>BÔNUS 3</small><em>R$27</em><b>🆘 Dia desandou? Refaça em 1 toque</b><p>Filho doente ou imprevisto: o app tira o que não cabe e deixa só o essencial do dia. Sem culpa.</p></div>
+  </div>
+
+  <p class="vt" id="oferta">TUDO O QUE VOCÊ LEVA HOJE</p>
+  <div class="valor" id="valor"></div>
+  <div class="timer"><span>⏰ Essa condição some em:</span><b id="tmr">10:00</b></div>
+  <div class="preco"><div class="de">De R$208,00</div><div class="por">Hoje, só nesta página:</div><div class="val">R$27,90</div><small>Pagamento único · liberado na hora, dentro do seu app</small></div>
+  <div class="garantia"><div class="s"><img src="../imagens/selo-30-dias.webp" alt="Garantia de 30 dias" onerror="this.parentNode.classList.add('css');this.remove()"><span>30<small>DIAS</small></span></div><p><b>Garantia de 30 dias.</b> Se a sua casa não ficar mais leve, é só pedir e devolvemos 100% do valor.</p></div>
+
+  <!-- WIAPY: botões de 1 clique entram aqui. Enquanto isso, botões de teste: -->
+  <div id="wiapy_upsell"></div>
+  <a class="btn-sim" id="sim" href="#">SIM! QUERO A CASA NO PILOTO AUTOMÁTICO</a>
+  <a class="nao" id="nao" href="#">Não, obrigada. Prefiro decidir tudo sozinha todo dia.</a>
+  <p class="rod">Mãe Presente · Seu pedido principal já está aprovado e o acesso chega no seu e-mail.</p>
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO: só mexa aqui ===== */
+const CONFIG = {
+  pagina: 'up_piloto',
+  linkSim: '../up-financas/?u1=1',   // só pra teste (na versão final quem redireciona é a Wiapy)
+  linkNao: '../up-financas/?u1=0',
+  minutos: 10,
+  progresso: 80
+};
+</script>
+<script>
+const track=(t,n,p)=>{try{if(typeof fbq==='function'){t==='std'?fbq('track',n,p||{}):fbq('trackCustom',n,Object.assign({pagina:CONFIG.pagina},p||{}));}}catch(e){}};
+track('c', CONFIG.pagina+'_view');
+
+/* ---------- demonstração: a semana se monta sozinha ---------- */
+const DIAS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const SEMANA=[
+ {casa:['☀️ Manhã: louça do café (5 min)','🍽️ Almoço: bancada e fogão (5 min)','🌙 Noite: cozinha zerada antes de dormir (5 min)'],com:'Frango desfiado com arroz · Sopa de legumes',fi:['Ana (6): pôr a mesa ⭐','Pedro (3): guardar os brinquedos no cesto ⭐']},
+ {casa:['☀️ Manhã: banheiro rápido (pia e espelho)','🍽️ Almoço: louça do almoço','🌙 Noite: toalhas no varal'],com:'Escondidinho de frango · Omelete com salada',fi:['Ana (6): toalha no lugar ⭐','Pedro (3): escovar os dentes sozinho ⭐']},
+ {casa:['☀️ Manhã: quartos (camas feitas com eles)','🍽️ Almoço: louça do almoço','🌙 Noite: roupa suja no cesto'],com:'Macarrão com carne moída · Caldo de feijão',fi:['Ana (6): arrumar a própria cama ⭐','Pedro (3): levar a roupa pro cesto ⭐']},
+ {casa:['☀️ Manhã: sala (tudo de volta pro lugar)','🍽️ Almoço: bancada e fogão','🌙 Noite: brinquedos no cesto (3 min)'],com:'Carne de panela com batata · Sanduíche quente',fi:['Ana (6): regar as plantas ⭐','Pedro (3): guardar os sapatos ⭐']},
+ {casa:['☀️ Manhã: máquina de roupa','🍽️ Almoço: louça do almoço','🌙 Noite: roupa dobrada vendo TV'],com:'Peixe assado · Pizza caseira de frigideira',fi:['Ana (6): separar as meias ⭐','Pedro (3): ajudar a dobrar os panos ⭐']},
+ {casa:['☀️ Manhã: geladeira (tirar o que venceu)','🛒 Mercado com a lista pronta','🌙 Noite: livre 💛'],com:'Arroz carreteiro · Lanche em família',fi:['Ana (6): conferir a lista do mercado ⭐','Pedro (3): guardar as compras leves ⭐']},
+ {casa:['☀️ Manhã: preparo-base da semana (20 min)','🍽️ Almoço: louça do almoço','🌙 Noite: livre 💛'],com:'Feijão da semana · Frango assado',fi:['Ana (6): ajudar no preparo ⭐','Pedro (3): lavar as frutas ⭐']}
+];
+const diasEl=document.getElementById('dias'), corpo=document.getElementById('corpo'), go=document.getElementById('go');
+diasEl.innerHTML=DIAS.map((d,i)=>`<span data-i="${i}">${d}</span>`).join('');
+let pronto=false, rodando=false;
+function mostraDia(i){
+  const s=SEMANA[i];
+  diasEl.querySelectorAll('span').forEach(x=>x.classList.toggle('sel',+x.dataset.i===i));
+  corpo.innerHTML=`<div class="bl"><b>🏠 CASA · ${DIAS[i].toUpperCase()}</b>${s.casa.map(t=>`<p><i></i>${t}</p>`).join('')}</div>
+   <div class="bl"><b>🍲 CARDÁPIO</b><p>${s.com}</p></div>
+   <div class="bl"><b>🧒 MODO FAMÍLIA</b>${s.fi.map(t=>`<p><i></i>${t}</p>`).join('')}</div>`;
+  [...corpo.querySelectorAll('.bl')].forEach((b,k)=>setTimeout(()=>b.classList.add('on'),80+k*160));
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function montar(){
+  if(rodando) return; rodando=true; track('c',CONFIG.pagina+'_demo');
+  go.textContent='Montando a sua semana…';
+  corpo.innerHTML='<p class="vazio">🤖 Encaixando a casa nos horários das crianças…</p>';
+  for(let i=0;i<7;i++){ await sleep(260); diasEl.children[i].classList.add('ok'); }
+  await sleep(250);
+  document.getElementById('hdsub').textContent='Semana de 8 a 14 · pronta ✓';
+  go.textContent='✓ SEMANA PRONTA · lista com 23 itens'; go.classList.add('feito');
+  document.getElementById('dicadia').hidden=false;
+  pronto=true; rodando=false; mostraDia(0);
+}
+go.addEventListener('click',()=>{ if(!pronto) montar(); else { document.querySelector('.preco').scrollIntoView({behavior:'smooth',block:'center'}); } });
+diasEl.addEventListener('click',e=>{ const s=e.target.closest('span'); if(s&&pronto) mostraDia(+s.dataset.i); });
+/* monta sozinho quando o celular aparece na tela (se ela não tocar) */
+(function(){ const c=document.getElementById('cel'); if(!('IntersectionObserver' in window)) return;
+  const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(()=>{ if(!pronto) montar(); },1800); } },{threshold:.6}); io.observe(c); })();
+
+/* ---------- valor ---------- */
+const VALORES=[["🏠 Casa no Piloto Automático","R$97,00"],["🍲 Bônus 1: Cardápio automático + lista de compras","R$47,00"],["🧒 Bônus 2: Modo Família","R$37,00"],["🆘 Bônus 3: Dia desandou? Refaça em 1 toque","R$27,00"],["Valor total","R$208,00","tot"]];
+document.getElementById('valor').innerHTML=VALORES.map(v=>`<div class="${v[2]||''}"><span>${v[0]}</span><em>${v[1]}</em></div>`).join('');
+
+/* ---------- progresso ---------- */
+setTimeout(()=>{ document.getElementById('pbar').style.width=CONFIG.progresso+'%'; let p=0; const iv=setInterval(()=>{ p+=2; if(p>=CONFIG.progresso){p=CONFIG.progresso;clearInterval(iv);} document.getElementById('pct').textContent=p+'%'; },28); },300);
+
+/* ---------- cronômetro ---------- */
+(function(){ const el=document.getElementById('tmr'); let fim; const key='fim_'+CONFIG.pagina;
+  try{ fim=+sessionStorage.getItem(key); }catch(e){}
+  if(!fim||fim<Date.now()){ fim=Date.now()+CONFIG.minutos*60000; try{sessionStorage.setItem(key,fim);}catch(e){} }
+  const tick=()=>{ const s=Math.max(0,Math.round((fim-Date.now())/1000)); el.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+  tick(); setInterval(tick,1000); })();
+
+/* ---------- botões de teste (mantêm os parâmetros da URL) ---------- */
+const qs=location.search.replace(/^\?/,'');
+const comQs=u=>u+(qs?(u.indexOf('?')>-1?'&':'?')+qs:'');
+document.getElementById('sim-topo').addEventListener('click',e=>{ e.preventDefault(); track('c',CONFIG.pagina+'_cta_topo'); document.getElementById('oferta').scrollIntoView({behavior:'smooth',block:'start'}); });
+document.getElementById('sim').addEventListener('click',e=>{ e.preventDefault(); track('c',CONFIG.pagina+'_comprar'); location.href=comQs(CONFIG.linkSim); });
+document.getElementById('nao').addEventListener('click',e=>{ e.preventDefault(); track('c',CONFIG.pagina+'_recusou'); location.href=comQs(CONFIG.linkNao); });
+</script>
+</body>
+</html>
