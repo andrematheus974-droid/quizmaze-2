@@ -234,6 +234,24 @@ h2{font-size:24px!important}
 @keyframes gira{to{transform:rotate(360deg)}}
 .ap .ld p{margin:4px 0;transition:.2s}.ap .ld p.ok{color:var(--gd);font-weight:700}
 </style>
+<style>
+/* chamada pra clicar no celular */
+.clq{display:flex;flex-direction:column;align-items:center;margin:14px 0 -4px}
+.clq span{background:var(--green);color:#fff;font-weight:900;font-size:17px;letter-spacing:.02em;padding:10px 20px;border-radius:999px;box-shadow:0 4px 0 var(--gd);animation:pulse 1.6s infinite}
+.clq svg{width:34px;height:40px;margin-top:4px;animation:desce 1s ease-in-out infinite}
+@keyframes desce{50%{transform:translateY(7px)}}
+.celw{position:relative;width:100%;max-width:380px;margin:0 auto}
+.sta{position:absolute;z-index:5;width:46px;height:38px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18));transition:top .45s ease,opacity .4s;pointer-events:none}
+.sta.sl{left:calc(50% - 150px - 44px);animation:vaiD .8s ease-in-out infinite}
+.sta.sr{right:calc(50% - 150px - 44px);animation:vaiE .8s ease-in-out infinite}
+@keyframes vaiD{50%{transform:translateX(7px)}}
+@keyframes vaiE{50%{transform:scaleX(-1) translateX(7px)}}
+.sta.sr{transform:scaleX(-1)}
+.sta.fora{opacity:0}
+@media(max-width:375px){.sta{width:38px;height:32px}.sta.sl{left:calc(50% - 150px - 30px)}.sta.sr{right:calc(50% - 150px - 30px)}}
+.mao{position:absolute;font-size:34px;pointer-events:none;z-index:6;animation:toca 1.2s ease-in-out infinite;transition:opacity .3s}
+@keyframes toca{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-10px) scale(1.08)}}
+</style>
 <!-- WIAPY: script do upsell entra aqui -->
 </head>
 <body>
@@ -250,7 +268,12 @@ h2{font-size:24px!important}
   <div class="pa-promessa"><div><i>🏠</i>Casa de cada dia</div><div><i>🍲</i>Cardápio pronto</div><div><i>🛒</i>Lista de compras</div><div><i>🧒</i>Filhos ajudando</div></div>
 
   <h2>Veja funcionando <span class="hl">agora</span> 👇</h2>
-  <p class="muted">Toque no botão do celular e veja a semana se montar sozinha.</p>
+  <p class="muted">Não é foto: é o app funcionando. <b>Toque no celular</b> e teste você mesma.</p>
+  <div class="clq"><span>👆 CLIQUE AQUI E TESTE</span><svg viewBox="0 0 34 40"><path d="M11 0h12v22h10L17 40 1 22h10z" fill="#22A55A" stroke="#178A47" stroke-width="2" stroke-linejoin="round"/></svg></div>
+  <div class="celw" id="celw">
+  <svg class="sta sl" id="sl" viewBox="0 0 48 40"><path d="M1 13h25V2l21 18-21 18V27H1z" fill="#22A55A" stroke="#178A47" stroke-width="2" stroke-linejoin="round"/></svg>
+  <svg class="sta sr" id="sr" viewBox="0 0 48 40"><path d="M1 13h25V2l21 18-21 18V27H1z" fill="#22A55A" stroke="#178A47" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span class="mao" id="mao">👆</span>
   <div class="iph" id="cel">
     <i class="bt b1"></i><i class="bt b2"></i><i class="bt b3"></i><i class="bt b4"></i>
     <div class="scr">
@@ -260,6 +283,7 @@ h2{font-size:24px!important}
       <div class="hb"></div>
       <div class="tst" id="tst"></div>
     </div>
+  </div>
   </div>
   <p class="dica" id="dicadia">👆 Mexa à vontade: marque tarefas, troque de dia e veja as outras abas</p>
   <a class="btn-sim" href="#oferta" id="sim-topo" style="animation:none;font-size:16px;padding:14px">QUERO A MINHA CASA NO PILOTO ⬇</a>
@@ -377,10 +401,27 @@ document.getElementById('cel').addEventListener('click',e=>{
  if(a==='kid'){ST.kid[b.dataset.k]=!ST.kid[b.dataset.k];tela(); if(ST.kid[b.dataset.k]) toast('⭐ +1 estrela!');}
  if(a==='sos'){const i=ST.dia;ST.sos[i]=!ST.sos[i];Object.keys(ST.ok).forEach(k=>{if(k.indexOf(i+'-')===0)delete ST.ok[k];});tela();toast(ST.sos[i]?'Dia refeito: só o essencial. Sem culpa 💛':'Dia normal de volta');}
 });
+
+/* setas verdes apontam sempre pro que ela deve tocar */
+let toques=0;
+function setas(){
+ const w=document.getElementById('celw'), sl=document.getElementById('sl'), sr=document.getElementById('sr'), m=document.getElementById('mao');
+ if(!w) return;
+ let alvo= ST.fase==='vazio'? ap.querySelector('[data-a=montar]') : ST.fase==='pronto'? (ap.querySelector('.tk:not(.ok)')||tb) : null;
+ if(!alvo||toques>=4){sl.classList.add('fora');sr.classList.add('fora');m.style.opacity=0;return;}
+ sl.classList.remove('fora');sr.classList.remove('fora');
+ const wr=w.getBoundingClientRect(), r=alvo.getBoundingClientRect(), y=r.top-wr.top+r.height/2-19;
+ sl.style.top=sr.style.top=y+'px';
+ m.style.opacity=ST.fase==='vazio'?1:0; m.style.left=(r.left-wr.left+r.width*0.62)+'px'; m.style.top=(r.top-wr.top+r.height*0.35)+'px';
+}
+const _tela=tela; tela=function(){_tela(); requestAnimationFrame(setas);};
+document.getElementById('cel').addEventListener('click',()=>{ if(ST.fase==='pronto'){toques++;} setTimeout(setas,60); });
+window.addEventListener('resize',setas);
+setas();
 tela();
 /* monta sozinho quando o celular aparece na tela (se ela não tocar) */
 (function(){ const c=document.getElementById('cel'); if(!('IntersectionObserver' in window)) return;
-  const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(montar,2200); } },{threshold:.55}); io.observe(c); })();
+  const io=new IntersectionObserver(es=>{ if(es.some(x=>x.isIntersecting)){ io.disconnect(); setTimeout(montar,6000); } },{threshold:.55}); io.observe(c); })();
 
 /* ---------- valor ---------- */
 const VALORES=[["📅 Semana inteira montada em 30 segundos","R$27,00"],["🧹 1 cômodo por dia, sem faxinão","R$21,00"],["⏰ Tarefas nos horários das crianças","R$19,00"],["🔁 Semana nova toda segunda","R$15,00"],["✅ Progresso do dia na palma da mão","R$15,00"],["🍲 Bônus 1: Cardápio automático + lista de compras","R$47,00"],["🧒 Bônus 2: Modo Família","R$37,00"],["🆘 Bônus 3: Dia desandou? Refaça em 1 toque","R$27,00"],["Valor total","R$208,00","tot"]];
