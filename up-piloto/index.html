@@ -252,7 +252,8 @@ h2{font-size:24px!important}
 .mao{position:absolute;font-size:34px;pointer-events:none;z-index:6;animation:toca 1.2s ease-in-out infinite;transition:opacity .3s}
 @keyframes toca{0%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-10px) scale(1.08)}}
 </style>
-<!-- WIAPY: script do upsell entra aqui -->
+<style>#wiapy_upsell{margin-top:14px}#wiapy_upsell button{width:100%!important;line-height:1.2}#wiapy_upsell a{display:block;margin-top:12px;font-size:13.5px;text-align:center}</style>
+<script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -443,6 +444,37 @@ const comQs=u=>u+(qs?(u.indexOf('?')>-1?'&':'?')+qs:'');
 document.getElementById('sim-topo').addEventListener('click',e=>{ e.preventDefault(); track('c',CONFIG.pagina+'_cta_topo'); document.getElementById('oferta').scrollIntoView({behavior:'smooth',block:'start'}); });
 document.getElementById('sim').addEventListener('click',e=>{ e.preventDefault(); track('c',CONFIG.pagina+'_comprar'); location.href=comQs(CONFIG.linkSim); });
 document.getElementById('nao').addEventListener('click',e=>{ e.preventDefault(); track('c',CONFIG.pagina+'_recusou'); location.href=comQs(CONFIG.linkNao); });
+
+/* ---------- Wiapy: botão de compra com 1 clique ----------
+   Só aparece quando a pessoa chega aqui depois de uma compra (a Wiapy manda ?wiapy_sell=...).
+   Sem isso a página fica em modo de teste, com os botões verdes de teste. */
+(function(){
+  const WIAPY_ID = '6b14a9be1d5a3298cc46ee0c';
+  const qp = new URLSearchParams(location.search);
+  if(!qp.get('wiapy_sell') || typeof initWiapyUpsell !== 'function') return;
+  const recusa = new URL(CONFIG.linkNao, location.href);
+  qp.forEach((v,k)=>{ if(k!=='wiapy_sell' && !recusa.searchParams.has(k)) recusa.searchParams.set(k,v); });
+  const sim=document.getElementById('sim'), nao=document.getElementById('nao');
+  const txtSim=sim.textContent.trim(), txtNao=nao.textContent.trim();
+  sim.style.display='none'; nao.style.display='none';
+  initWiapyUpsell({
+    elementId: 'wiapy_upsell',
+    linkUrl: 'https://pay.wiapy.com/checkout/' + WIAPY_ID,
+    linkText: txtSim,
+    linkTarget: '_self',
+    refusalLinkUrl: recusa.href,
+    refusalLinkText: txtNao,
+    refusalLinkColor: '#6b6b6b',
+    oneClick: true,
+    processingText: 'Processando seu pedido...',
+    styles: { backgroundColor:'#16A34A', hoverBackgroundColor:'#0f7a37', color:'#fff', fontSize:'18px', fontWeight:'900',
+      padding:'18px 16px', borderRadius:'14px', width:'100%', boxShadow:'0 5px 0 #0f7a37', fontFamily:"'Inter',system-ui,sans-serif", hoverTransform:'scale(1.02)' }
+  });
+  document.getElementById('wiapy_upsell').addEventListener('click', e=>{
+    if(e.target.closest('button')) track('c', CONFIG.pagina+'_comprar');
+    else if(e.target.closest('a')) track('c', CONFIG.pagina+'_recusou');
+  }, true);
+})();
 </script>
 </body>
 </html>
