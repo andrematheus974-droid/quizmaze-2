@@ -97,4 +97,81 @@ const CONFIG = {
 </script>
 <!-- ===== FIM ESPELHO ===== -->
 
-</body> </html> 
+<!-- ===== AUDIO DA OFERTA TRAVADO ===== -->
+<style>
+#a3.trava, #a3.trava * { pointer-events: none !important; }
+#a3.trava .toque { visibility: hidden; }
+.vlist em.riscado { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #e0473a; opacity: .75; }
+</style>
+<script>
+(function(){
+  if (typeof audioDe !== 'function' || typeof AUD === 'undefined' || typeof CONFIG === 'undefined') return;
+  var SRC = CONFIG.audio3, acabou = false, iniciou = false, agendado = false, preparado = false, ultimo = 0;
+  var pauseOrig = HTMLMediaElement.prototype.pause, playOrig = HTMLMediaElement.prototype.play;
+  function a3(){ return audioDe('a3', SRC); }
+  function ev(n){ try { window.clarity && window.clarity('event', n); } catch(e){} }
+  function trava(){ var el = document.getElementById('a3'); if (el) el.classList.add('trava'); }
+
+  // Enquanto toca: não pausa. Depois que acaba: não toca de novo.
+  HTMLMediaElement.prototype.pause = function(){
+    if (this === AUD.a3 && iniciou && !acabou && !this.ended && !document.hidden) return;
+    return pauseOrig.apply(this, arguments);
+  };
+  HTMLMediaElement.prototype.play = function(){
+    if (this === AUD.a3 && acabou) return Promise.resolve();
+    return playOrig.apply(this, arguments);
+  };
+
+  function prepara(a){
+    if (a.__travado) return;
+    a.__travado = true;
+    a.addEventListener('playing', function(){ if (!a.muted && !acabou) { iniciou = true; trava(); } });
+    var guarda = function(){
+      if (!iniciou || acabou) return;
+      var c = a.currentTime;
+      if (Math.abs(c - ultimo) > 0.8) { a.currentTime = ultimo; }
+      else ultimo = c;
+    };
+    setInterval(guarda, 150);
+    a.addEventListener('seeked', guarda);
+    a.addEventListener('ended', function(){ if (iniciou && !acabou) { acabou = true; trava(); ev('a3_trava_fim'); } });
+  }
+
+  // Destrava o áudio no celular no primeiro toque (sem som), pra poder tocar sozinho depois
+  document.addEventListener('click', function(){
+    if (preparado || iniciou) return;
+    var a = a3(); if (!a) return;
+    prepara(a); preparado = true;
+    a.muted = true;
+    var p = playOrig.call(a);
+    var volta = function(){ pauseOrig.call(a); a.currentTime = 0; a.muted = false; };
+    if (p && p.then) p.then(volta, function(){ a.muted = false; preparado = false; }); else volta();
+  }, true);
+
+  function liga(a){
+    prepara(a);
+    a.muted = false;
+    var p = playOrig.call(a);
+    if (p && p.then) p.then(function(){ ev('a3_trava_tocou'); }, function(){ ev('a3_trava_bloqueado'); });
+  }
+
+  // Quando a oferta aparece, o áudio começa sozinho
+  new MutationObserver(function(){
+    document.querySelectorAll('.vlist em:not(.riscado)').forEach(function(e){ if (/^R\$/.test(e.textContent.trim())) e.classList.add('riscado'); });
+    var el = document.getElementById('a3');
+    if (el && (iniciou || acabou)) el.classList.add('trava');
+    if (iniciou || acabou || agendado || !el) return;
+    agendado = true;
+    setTimeout(function(){ agendado = false; if (!iniciou && !acabou) liga(a3()); }, 400);
+  }).observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
+
+  // Se sair do app ou trocar de aba, pausa; ao voltar, continua
+  document.addEventListener('visibilitychange', function(){
+    var a = AUD.a3; if (!a || !iniciou || acabou) return;
+    if (document.hidden) pauseOrig.call(a); else playOrig.call(a).catch(function(){});
+  });
+})();
+</script>
+<!-- ===== FIM AUDIO TRAVADO ===== -->
+
+</body> </html>
